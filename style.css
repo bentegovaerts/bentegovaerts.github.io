@@ -1,0 +1,717 @@
+
+/* ==================================================
+   1. EIGEN LOGO-FONT
+   Dit laadt je persoonlijke lettertype.
+================================================== */
+
+@font-face {
+  font-family: 'MijnLogoFont';
+  src: url('../fonts/Rechte lijnen font kopie.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+/* ==================================================
+   2. ALGEMENE PAGINA-INSTELLINGEN
+   Dit bepaalt de basis van je volledige website.
+================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Courier, Arial, sans-serif;
+  background-color: #f5f5f5;
+  position: relative;
+  color: black;
+}
+
+
+/* Achtergrondafbeelding van de startpagina */
+
+body:not(.subpage) {
+  background-image: url('../media/AChtergrond3.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+
+/* ==================================================
+   3. NAVIGATIE RECHTSBOVEN
+   Dit zijn de links Projects, Wearables en About.
+================================================== */
+
+nav {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  z-index: 10;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: black;
+  font-size: 30px;
+  border: 1px solid black;
+  padding: 8px 15px;
+  transition: 0.3s;
+}
+
+/* Kleurverandering wanneer je over een link hovert */
+
+nav a:hover {
+  background-color: black;
+  color: white;
+}
+
+
+/* ==================================================
+   4. LOGO
+   Startpagina: logo in het midden.
+   Subpagina's: logo linksboven.
+================================================== */
+
+/* Logo op de startpagina */
+
+body:not(.subpage) .logo {
+   position: fixed;
+   top: 20%;
+   left: 30%;
+   transform: translate(-50%, -50%);
+   font-family: 'MijnLogoFont', sans-serif;
+   font-size: 200px;
+   font-weight: 300;
+   color:rgb(0, 0, 0);
+
+   margin: 0;
+}
+
+/* Logo op de andere pagina's */
+
+body.subpage .logo {
+  position: fixed;
+  top: 20px;
+  left: 40px;
+  transform: none;
+  font-family: 'MijnLogoFont', sans-serif;
+  font-size: 100px;
+  font-weight: 300;
+  color: rgb(0, 0, 0);
+  margin: 0;
+}
+
+/* Geen onderstreping bij het logo */
+
+.logo a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+}
+
+
+/* ==================================================
+   5. ALGEMENE CONTENT
+   Ruimte onder het logo en de navigatie.
+================================================== */
+
+main {
+  padding: 100px 40px 40px 40px;
+}
+
+/* Hoofdtitels zoals Wearables en My Projects */
+
+h2 {
+  font-size: 60px;
+  margin: 0 0 40px 0;
+  text-decoration: none;
+  color: rgb(8, 0, 255);
+  font-family: 'MijnLogoFont', sans-serif;
+  text-align: center;
+}
+
+h4 {
+  font-size: 60px;
+  margin: 0 0 40px 0;
+  text-decoration: none;
+  color: rgb(255, 0, 247);
+  font-family: 'MijnLogoFont', sans-serif;
+  text-align: center;
+}
+
+h6 {
+  font-size: 60px;
+  margin: 0 0 40px 0;
+  text-decoration: none;
+  color: rgb(0, 0, 0);
+  font-family: 'MijnLogoFont', sans-serif;
+  text-align: center;
+}
+/* Ondertitels */
+
+h3 {
+  font-size: 40px;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: black;
+  font-family: 'MijnLogoFont', sans-serif;
+}
+
+h4 {
+  font-family: 'MijnLogoFont', sans-serif;
+}
+
+li {
+  color: black;
+  font-family: 'MijnLogoFont', sans-serif;
+}
+
+
+/* ==================================================
+   6. PROJECTENPAGINA
+   Projecten staan per twee naast elkaar.
+   Hiervoor gebruik je de HTML-container .project-grid.
+================================================== */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 30px;
+  width: 100%;
+}
+
+.project-item {
+  width: 100%;
+  margin: 0;
+}
+
+/* Klikbare container rond projectafbeelding */
+
+.project-link {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Afbeeldingen van de projecten */
+
+.project-item img {
+  display: block;
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+/* Projectnaam verschijnt in het midden van de afbeelding */
+
+.project-link h3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  color: rgb(8, 0, 255);
+
+  font-size: 90px;
+  text-align: center;
+  margin: 0;
+  width: 90%;
+
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-link:hover h3 {
+  opacity: 1;
+}
+
+
+
+
+/* ==================================================
+   7. WEARABLES-PAGINA
+   Twee afbeeldingen naast elkaar.
+================================================== */
+
+.image-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.image-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.image-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Klikbare links bij de wearables */
+
+.wearable-link {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.wearable-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Naam van de wearable verschijnt bij hover */
+
+.wearable-link h3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgb(255, 0, 247);
+  /*color: rgb(165, 187, 237);*/
+  font-size: 90px;
+  text-align: center;
+  margin: 0;
+  width: 90%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.wearable-link:hover h3 {
+  opacity: 1;
+}
+
+
+/* ==================================================
+   8. WEARABLE DETAILPAGINA
+   Tekst links en afbeelding rechts.
+================================================== */
+
+.wearable-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 70vh;
+  gap: 30px;
+}
+
+/* Tekst links */
+
+.wearable-container .text {
+  width: 50%;
+  padding: 20px 20px 20px 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Afbeelding rechts */
+
+.wearable-container .image-item {
+  width: 50%;
+  flex: 1;
+}
+
+.wearable-container .image-item img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* ==================================================
+   9. ABOUT-PAGINA
+   Tekst en afbeelding naast elkaar.
+================================================== */
+
+.about-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 70vh;
+}
+
+/* Tekst- en afbeeldingskolom */
+
+.about-container .text,
+.about-container .image {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* Afbeelding op de about-pagina */
+
+.about-container .image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Links op de about-pagina */
+
+.about-container a {
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.about-container a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==================================================
+   10. AFBEELDINGEN EN HOVER-EFFECTEN
+   Afbeeldingen worden licht vergroot bij hover.
+================================================== */
+
+.gallery-img {
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gallery-img:hover {
+  transform: scale(1.03);
+}
+
+
+/* ==================================================
+   11. LIGHTBOX ACHTERGROND
+   Donkere achtergrond wanneer een foto geopend wordt.
+================================================== */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Lightbox wordt zichtbaar wanneer deze actief is */
+
+.lightbox.active {
+  display: flex;
+}
+
+/* Container van afbeelding en onderschrift */
+
+.lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Afbeelding in de lightbox */
+
+.lightbox-content {
+  display: block;
+  max-width: 80vw;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+/* Onderschrift onder de foto */
+
+#lightbox-caption {
+  color: white;
+  margin-top: 20px;
+  font-size: 16px;
+  text-align: center;
+  max-width: 80%;
+}
+
+
+/* ==================================================
+   12. LIGHTBOX SLUITKNOP
+   De X rechtsboven sluit de geopende foto.
+================================================== */
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+
+/* ==================================================
+   13. LIGHTBOX PIJLTJES
+   Hiermee navigeer je tussen afbeeldingen.
+================================================== */
+
+.controls span {
+  position: absolute;
+  top: 50%;
+  color: white;
+  font-size: 50px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+/* Linker pijltje */
+
+#prev {
+  left: 20px;
+}
+
+/* Rechter pijltje */
+
+#next {
+  right: 20px;
+}
+
+
+/* ==================================================
+   14. STARTPAGINA LINKS
+   Links onder het logo op de startpagina.
+================================================== */
+
+.landing-links {
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  font-size: 32px;
+}
+
+.landing-links a {
+  text-decoration: none;
+  color: black;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.landing-links a:hover {
+  transform: scale(1.1);
+  color: #555;
+}
+
+
+/* ==================================================
+   15. FOOTER
+   Instagram-link en copyright onderaan de pagina.
+================================================== */
+
+.site-footer {
+  position: static;
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  font-size: 16px;
+}
+
+/* Instagram-link */
+
+.site-footer a {
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: 'MijnLogoFont', sans-serif;
+  font-size: 20px;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Copyright */
+
+.site-footer h5 {
+  color: black;
+  font-style: italic;
+  font-size: 10px;
+}
+
+
+
+
+/* ==================================================
+   16. MOBIELE VERSIE
+================================================== */
+
+@media (max-width: 700px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* NAVIGATIE */
+
+  nav {
+    position: absolute;
+    top: 110px;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  nav a {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+
+  /* STARTPAGINA LOGO */
+
+  body:not(.subpage) .logo {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(55px, 16vw, 85px);
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  /* LOGO SUBPAGINA'S */
+
+  body.subpage .logo {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: clamp(35px, 10vw, 50px);
+  }
+
+  /* ALGEMENE CONTENT */
+
+  main {
+    padding: 180px 15px 30px;
+  }
+
+  h2, h4, h6 {
+    font-size: 38px;
+    margin-bottom: 25px;
+  }
+
+  h3 {
+    font-size: 28px;
+  }
+
+  /* PROJECTEN */
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .project-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .project-link h3 {
+    font-size: clamp(25px, 8vw, 40px);
+    opacity: 1;
+  }
+
+  /* WEARABLES */
+
+  .image-row {
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 20px;
+  }
+
+  .image-item {
+    width: 100%;
+  }
+
+  .wearable-link h3 {
+    font-size: clamp(25px, 8vw, 40px);
+    opacity: 1;
+  }
+
+  /* WEARABLE DETAILPAGINA */
+
+  .wearable-container {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    gap: 20px;
+  }
+
+  .wearable-container .text {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .wearable-container .image-item {
+    width: 100%;
+  }
+
+  /* ABOUT-PAGINA */
+
+  .about-container {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .about-container .text,
+  .about-container .image {
+    width: 100%;
+    padding: 15px;
+  }
+
+  /* LIGHTBOX */
+
+  .lightbox-content {
+    max-width: 90vw;
+    max-height: 75vh;
+  }
+
+  .close {
+    top: 15px;
+    right: 20px;
+  }
+
+  .controls span {
+    font-size: 35px;
+    padding: 5px;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 15px;
+  }
+
+}
