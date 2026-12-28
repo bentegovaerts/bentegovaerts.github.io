@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Wearables: PlofZoen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="subpage">
+
+  <!-- Navigatie rechtsboven -->
+  <nav>
+    <ul>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="Wearables.html">Wearables</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Logo linksboven -->
+  <h1 class="logo"><a href="index.html">BENTE</a></h1>
+  <main>
+    <h4>PlofZoen</h4>
+
+    <div class="wearable-container">
+     <div class="text">
+      <p><strong>PlofZoen</strong></p>
+      <p>Ring</p>
+      <p>Silver 925</p>
+      <p>2026</p>
+     </div>
+
+
+    <div class="image-item">
+      <img src="media/PlofZoen1.jpg" class="gallery-img" 
+           data-caption="PlofZoen, ring, silver 925, 2026" 
+           alt="Image PlofZoen">
+      </div>
+    </div>
+
+    <div class="image-row">
+     <div class="image-item">
+      <img src="media/PlofZoen2.jpg" class="gallery-img" 
+           data-caption="PlofZoen, ring, silver 925, 2026" 
+           alt="Image PlofZoen">
+     </div>
+     <div class="image-item">
+      <img src="media/PlofZoen3.jpg" class="gallery-img"
+           data-caption="PlofZoen, ring, silver 925, 2026" 
+           alt="Image PlofZoen">
+     </div>
+     <div class="image-item">
+      <img src="media/PlofZoen4.jpg" class="gallery-img"
+           data-caption="PlofZoen, ring, silver 925, 2026" 
+           alt="Image PlofZoen">
+     </div>
+     <div class="image-item">
+      <img src="media/PloefZoen5.jpg" class="gallery-img"
+           data-caption="PlofZoen, ring, silver 925, 2026" 
+           alt="Image PlofZoen">
+     </div>
+    </div>
+
+  </main>
+
+<footer class="site-footer">
+  <!-- Link naar je Instagram -->
+  <p>
+    <a href="https://www.instagram.com/bente.sieraad" target="_blank" rel="noopener noreferrer">
+      Follow me on Instagram
+    </a>
+  </p>
+
+  <!-- Copyright tekst -->
+  <h5>© Bente Govaerts 2026</h5>
+</footer>
+
+<!-- LIGHTBOX (popup voor afbeeldingen) -->
+<div id="lightbox" class="lightbox">
+
+  <!-- Sluitknop (X) -->
+  <span class="close">&times;</span>
+
+  <!-- Container voor afbeelding + caption -->
+  <div class="lightbox-inner">
+    <!-- Grote afbeelding -->
+    <img class="lightbox-content" id="lightbox-img">
+
+    <!-- Tekst onder afbeelding -->
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <!-- Navigatie knoppen -->
+  <div class="controls">
+    <!-- Vorige afbeelding -->
+    <span id="prev">&#10094;</span>
+
+    <!-- Volgende afbeelding -->
+    <span id="next">&#10095;</span>
+  </div>
+</div>
+
+<script>
+// Selecteert alle afbeeldingen met class "gallery-img"
+const images = document.querySelectorAll(".gallery-img");
+
+// Selecteert de lightbox container
+const lightbox = document.getElementById("lightbox");
+
+// Selecteert de grote afbeelding in de lightbox
+const lightboxImg = document.getElementById("lightbox-img");
+
+// Selecteert de caption (tekst onder afbeelding)
+const caption = document.getElementById("lightbox-caption");
+
+// Houdt bij welke afbeelding momenteel open is
+let currentIndex = 0;
+
+
+// =======================
+// OPEN LIGHTBOX
+// =======================
+
+// Voor elke afbeelding:
+images.forEach((img, index) => {
+  img.addEventListener("click", () => {
+
+    // Toon de lightbox
+    lightbox.style.display = "flex";
+
+    // Zet de juiste afbeelding in de lightbox
+    lightboxImg.src = img.src;
+
+    // Zet de caption (tekst uit data-caption attribuut)
+    caption.textContent = img.dataset.caption;
+
+    // Onthoud welke afbeelding dit is
+    currentIndex = index;
+  });
+});
+
+
+// =======================
+// SLUIT LIGHTBOX
+// =======================
+
+// Klik op X om te sluiten
+document.querySelector(".close").onclick = () => {
+  lightbox.style.display = "none";
+};
+
+
+// =======================
+// VOLGENDE AFBEELDING
+// =======================
+
+document.getElementById("next").onclick = () => {
+
+  // Ga naar volgende afbeelding (en terug naar begin als je op het einde zit)
+  currentIndex = (currentIndex + 1) % images.length;
+
+  // Update afbeelding
+  lightboxImg.src = images[currentIndex].src;
+
+  // Update caption
+  caption.textContent = images[currentIndex].dataset.caption;
+};
+
+
+// =======================
+// VORIGE AFBEELDING
+// =======================
+
+document.getElementById("prev").onclick = () => {
+
+  // Ga naar vorige afbeelding (en spring naar einde als je op begin zit)
+  currentIndex = (currentIndex - 1 + images.length) % images.length;
+
+  // Update afbeelding
+  lightboxImg.src = images[currentIndex].src;
+
+  // Update caption
+  caption.textContent = images[currentIndex].dataset.caption;
+};
+
+</script>
+
+</body>
+
+</html>
